@@ -1,0 +1,80 @@
+{
+  "trained_at": "2026-12-02T12:40:11+0530",
+  "seed": 42,
+  "epochs_run": 29,
+  "split": {
+    "train": 1183,
+    "val": 255,
+    "test": 255,
+    "duplicates_removed": 141
+  },
+  "torch": "2.15.0+cpu",
+  "preprocessing": {
+    "sr": 16000,
+    "n_fft": 1024,
+    "hop": 256,
+    "n_mels": 64,
+    "fmin": 50,
+    "fmax": 8000,
+    "window_s": 2.0,
+    "db_range": 80.0
+  },
+  "metrics": {
+    "n": 255,
+    "threshold": 0.5,
+    "accuracy": 0.9490196078431372,
+    "precision": 0.9626865671641791,
+    "recall": 0.9416058394160584,
+    "f1": 0.9520295202952029,
+    "false_positive_rate": 0.0423728813559322,
+    "false_negative_rate": 0.058394160583941604,
+    "confusion_matrix": {
+      "labels": [
+        "road_noise",
+        "siren"
+      ],
+      "matrix": [
+        [
+          113,
+          5
+        ],
+        [
+          8,
+          129
+        ]
+      ]
+    },
+    "roc_auc": 0.9889892366695534
+  },
+  "metrics_window_level": {
+    "n": 1189,
+    "threshold": 0.5,
+    "accuracy": 0.960470984020185,
+    "precision": 0.9626865671641791,
+    "recall": 0.9502762430939227,
+    "f1": 0.9564411492122336,
+    "false_positive_rate": 0.030959752321981424,
+    "false_negative_rate": 0.049723756906077346,
+    "confusion_matrix": {
+      "labels": [
+        "road_noise",
+        "siren"
+      ],
+      "matrix": [
+        [
+          626,
+          20
+        ],
+        [
+          27,
+          516
+        ]
+      ]
+    },
+    "roc_auc": 0.9931609165911203
+  },
+  "latency": {
+    "median_ms_per_window": 14.603849966078997,
+    "includes": "log-Mel + CNN forward (CPU)"
+  }
+}

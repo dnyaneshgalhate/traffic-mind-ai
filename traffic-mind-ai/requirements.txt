@@ -1,0 +1,19 @@
+# Core runtime (always needed)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+numpy>=1.26
+httpx>=0.27
+python-multipart>=0.0.9
+pyserial>=3.5
+opencv-python-headless>=4.9
+sounddevice>=0.4.6
+soundfile>=0.12
+librosa>=0.10
+scipy>=1.11
+scikit-learn>=1.4
+joblib>=1.3
+# PyTorch: CPU build is enough. Install per https://pytorch.org/get-started/locally/ if pip's default is too large.
+torch>=2.2
+# Vehicle detection (AGPL-3.0, free)
+ultralytics>=8.2

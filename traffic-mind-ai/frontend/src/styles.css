@@ -1,0 +1,72 @@
+@import "@fontsource/barlow/400.css";
+@import "@fontsource/barlow/500.css";
+@import "@fontsource/barlow/600.css";
+@import "@fontsource/barlow-condensed/500.css";
+@import "@fontsource/barlow-condensed/600.css";
+@import "@fontsource/barlow-condensed/700.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tele: #38D0F2; --red: #FF4B4B; --amber: #FFB21F; --green: #2EE07F;
+  --ink-line: #222A35; --ease: cubic-bezier(.2,.7,.1,1);
+}
+html, body, #root { height: 100%; }
+body { margin: 0; background: #090C10; color: #C0CAD6; font-family: Barlow, system-ui, sans-serif; font-size: 14px;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; overflow: hidden; }
+* { scrollbar-width: thin; scrollbar-color: #2E3845 transparent; }
+::selection { background: #1C7F96; color: #fff; }
+:focus-visible { outline: 2px solid var(--tele); outline-offset: 2px; }
+button { font: inherit; }
+
+@layer components {
+  .num { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+  .h-display { font-family: "Barlow Condensed", sans-serif; font-weight: 600; letter-spacing: .005em; color: #E4EAF1; }
+
+  /* floating instrument plate over the 3D scene: chamfered corners, accent bar */
+  .plate { position: relative; background: rgba(10,14,19,.74); backdrop-filter: blur(12px) saturate(1.2);
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
+  .plate::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 2px; background: var(--accent, var(--tele)); }
+
+  /* ledger section: ruled, not boxed */
+  .ledger { border-top: 1px solid var(--ink-line); position: relative; padding-top: 14px; }
+  .ledger::before { content: ""; position: absolute; top: -1px; left: 0; width: 28px; height: 2px; background: var(--accent, var(--tele)); }
+  .ledger-title { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 17px; color: #E4EAF1; letter-spacing: .01em; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 34px; padding: 0 14px; font-weight: 600; font-size: 13px;
+    color: #E4EAF1; background: #1A212B; border: 1px solid #2E3845; cursor: pointer; transition: background .15s, border-color .15s, transform .08s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px)); }
+  .btn:hover:not(:disabled) { background: #222B37; border-color: #445063; }
+  .btn:active:not(:disabled) { transform: translateY(1px); }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn-primary { background: #0F4A5A; border-color: var(--tele); color: #E8FBFF; }
+  .btn-primary:hover:not(:disabled) { background: #136075; border-color: #7be4fb; }
+  .btn-danger { background: #5A1416; border-color: var(--red); color: #FFE5E5; }
+  .btn-danger:hover:not(:disabled) { background: #781a1d; }
+  .btn-go { background: #0E4A2B; border-color: var(--green); color: #E3FFEF; }
+  .btn-go:hover:not(:disabled) { background: #12633a; }
+  .btn-sm { height: 28px; padding: 0 10px; font-size: 12px; }
+
+  .field { height: 32px; background: #0B0F14; border: 1px solid #2E3845; color: #E4EAF1; padding: 0 10px; width: 100%; font: inherit; }
+  .field:focus { border-color: var(--tele); outline: none; }
+  .field[aria-invalid="true"] { border-color: var(--red); }
+  select.field { padding-right: 24px; }
+
+  .tbl { width: 100%; border-collapse: collapse; }
+  .tbl th { text-align: left; font-weight: 500; font-size: 12px; color: #6B7889; padding: 6px 10px; border-bottom: 1px solid #222A35; position: sticky; top: 0; background: #0E1217; }
+  .tbl td { padding: 6px 10px; border-bottom: 1px solid #161C24; vertical-align: top; }
+  .tbl tr:hover td { background: rgba(56,208,242,.04); }
+
+  input[type=range] { -webkit-appearance: none; appearance: none; height: 18px; background: transparent; width: 100%; }
+  input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #2E3845; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 16px; margin-top: -7px; background: var(--tele); border: 0; }
+  input[type=range]::-moz-range-track { height: 2px; background: #2E3845; }
+  input[type=range]::-moz-range-thumb { width: 10px; height: 16px; background: var(--tele); border: 0; border-radius: 0; }
+}
+
+@keyframes strobe { 0%,100% { opacity: .0 } 50% { opacity: 1 } }
+@keyframes blink { 0%,49% { opacity: 1 } 50%,100% { opacity: .25 } }
+@keyframes sweep { from { transform: translateX(-100%) } to { transform: translateX(100%) } }
+.blink { animation: blink 1s steps(1) infinite; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; } }
